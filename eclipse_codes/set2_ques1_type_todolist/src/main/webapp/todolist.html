@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+
+<h2>Todo List</h2>
+
+
+<input id="task" placeholder="Enter Task">
+
+
+<button onclick="addTask()">
+Add
+</button>
+
+
+<h3 id="count">
+Tasks:0
+</h3>
+
+
+<div id="taskList"></div>
+
+
+
+<script>
+
+
+let total=0;
+
+
+
+function addTask(){
+
+
+let task=document.getElementById("task").value;
+
+
+
+if(task==""){
+
+alert("Enter task");
+
+return;
+
+}
+
+
+
+let div=document.createElement("div");
+
+
+
+div.innerHTML=
+
+`
+
+${task}
+
+
+<button onclick="completeTask(this)">
+Complete
+</button>
+
+
+<button onclick="removeTask(this)">
+Delete
+</button>
+
+
+`;
+
+
+
+document
+.getElementById("taskList")
+.appendChild(div);
+
+
+
+total++;
+
+update();
+
+
+
+}
+
+
+
+function completeTask(btn){
+
+btn.parentElement.style.textDecoration="line-through";
+
+}
+
+
+
+function removeTask(btn){
+
+btn.parentElement.remove();
+
+total--;
+
+update();
+
+}
+
+
+
+function update(){
+
+document.getElementById("count").innerHTML=
+"Tasks:"+total;
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

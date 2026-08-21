@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Library Management</title>
+
+
+<style>
+
+
+body{
+
+font-family:Arial;
+background:#f2f2f2;
+
+}
+
+
+.container{
+
+width:450px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+
+}
+
+
+input{
+
+width:90%;
+padding:10px;
+margin:5px;
+
+}
+
+
+button{
+
+padding:10px;
+margin:5px;
+cursor:pointer;
+
+}
+
+
+.book{
+
+background:#ddd;
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+
+}
+
+
+.remove{
+
+background:red;
+color:white;
+border:none;
+
+}
+
+
+.count{
+
+font-size:18px;
+font-weight:bold;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Library Book Management</h2>
+
+
+
+<input 
+type="text" 
+id="bookName"
+placeholder="Book Name">
+
+
+
+<input 
+type="text"
+id="author"
+placeholder="Author Name">
+
+
+
+<input 
+type="text"
+id="price"
+placeholder="Book Price">
+
+
+
+<button onclick="addBook()">
+
+Add Book
+
+</button>
+
+
+
+<p class="count" id="total">
+
+Total Books:0
+
+</p>
+
+
+
+<div id="bookList">
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let count=0;
+
+
+
+function addBook(){
+
+
+
+let name =
+document.getElementById("bookName").value;
+
+
+
+let author =
+document.getElementById("author").value;
+
+
+
+let price =
+document.getElementById("price").value;
+
+
+
+
+// validation
+
+
+if(name=="" || author=="" || price==""){
+
+
+alert("Please fill all fields");
+
+return;
+
+
+}
+
+
+
+if(isNaN(price)){
+
+
+alert("Price must be number");
+
+return;
+
+
+}
+
+
+
+// create book card
+
+
+let book =
+document.createElement("div");
+
+
+
+book.className="book";
+
+
+
+book.innerHTML=
+
+
+`
+
+Book Name : ${name}
+
+<br>
+
+Author : ${author}
+
+<br>
+
+Price : ₹${price}
+
+
+<br><br>
+
+
+<button class="remove">
+
+Remove
+
+</button>
+
+
+`;
+
+
+
+// append book
+
+
+document
+.getElementById("bookList")
+.appendChild(book);
+
+
+
+// update count
+
+
+count++;
+
+
+document
+.getElementById("total")
+.innerHTML=
+
+"Total Books:"+count;
+
+
+
+
+// remove functionality
+
+
+book
+.querySelector(".remove")
+.onclick=function(){
+
+
+
+book.remove();
+
+
+count--;
+
+
+document
+.getElementById("total")
+.innerHTML=
+
+"Total Books:"+count;
+
+
+};
+
+
+
+
+// clear input
+
+
+document.getElementById("bookName").value="";
+
+document.getElementById("author").value="";
+
+document.getElementById("price").value="";
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+
+</html>

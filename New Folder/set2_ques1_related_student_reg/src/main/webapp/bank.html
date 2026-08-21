@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Bank Account Management</title>
+
+
+<style>
+
+body
+{
+    font-family:Arial;
+    margin:30px;
+}
+
+
+.container
+{
+    width:500px;
+    margin:auto;
+}
+
+
+input
+{
+    width:100%;
+    padding:10px;
+    margin:5px;
+}
+
+
+button
+{
+    padding:8px;
+    margin:5px;
+}
+
+
+.account
+{
+    border:1px solid black;
+    padding:10px;
+    margin:10px;
+}
+
+
+.delete
+{
+    background:red;
+    color:white;
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Bank Account Management</h2>
+
+
+<input 
+id="name"
+placeholder="Customer Name">
+
+
+<input 
+id="acc"
+placeholder="Account Number">
+
+
+<input 
+id="balance"
+placeholder="Initial Balance">
+
+
+
+<button id="add">
+Create Account
+</button>
+
+
+
+<div id="accounts">
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+let add =
+document.getElementById("add");
+
+
+let accounts =
+document.getElementById("accounts");
+
+
+
+add.addEventListener("click",function(){
+
+
+let name =
+document.getElementById("name").value;
+
+
+let acc =
+document.getElementById("acc").value;
+
+
+let balance =
+document.getElementById("balance").value;
+
+
+
+if(name=="" || acc=="" || balance=="")
+{
+
+alert("All fields required");
+
+return;
+
+}
+
+
+
+if(isNaN(balance))
+{
+
+alert("Balance must be numeric");
+
+return;
+
+}
+
+
+
+let amount =
+Number(balance);
+
+
+
+
+// create account div
+
+
+let div =
+document.createElement("div");
+
+
+div.className="account";
+
+
+
+let info =
+document.createElement("p");
+
+
+info.innerHTML =
+"Name: "+name+
+"<br>Account No: "+acc+
+"<br>Balance: ₹"+amount;
+
+
+
+// Deposit button
+
+
+let deposit =
+document.createElement("button");
+
+
+deposit.innerHTML="Deposit";
+
+
+
+deposit.addEventListener("click",function(){
+
+
+let money =
+prompt("Enter deposit amount");
+
+
+if(!isNaN(money))
+{
+
+amount += Number(money);
+
+
+info.innerHTML =
+"Name: "+name+
+"<br>Account No: "+acc+
+"<br>Balance: ₹"+amount;
+
+
+}
+
+
+});
+
+
+
+
+// Withdraw button
+
+
+let withdraw =
+document.createElement("button");
+
+
+withdraw.innerHTML="Withdraw";
+
+
+
+withdraw.addEventListener("click",function(){
+
+
+let money =
+prompt("Enter withdraw amount");
+
+
+if(!isNaN(money) && money <= amount)
+{
+
+
+amount -= Number(money);
+
+
+
+info.innerHTML =
+"Name: "+name+
+"<br>Account No: "+acc+
+"<br>Balance: ₹"+amount;
+
+
+}
+
+else
+{
+
+alert("Insufficient Balance");
+
+}
+
+
+});
+
+
+
+
+// Delete button
+
+
+let del =
+document.createElement("button");
+
+
+del.innerHTML="Delete";
+
+
+del.className="delete";
+
+
+
+del.addEventListener("click",function(){
+
+
+div.remove();
+
+
+});
+
+
+
+
+
+div.appendChild(info);
+
+div.appendChild(deposit);
+
+div.appendChild(withdraw);
+
+div.appendChild(del);
+
+
+
+accounts.appendChild(div);
+
+
+
+});
+
+
+
+</script>
+
+
+</body>
+
+</html>

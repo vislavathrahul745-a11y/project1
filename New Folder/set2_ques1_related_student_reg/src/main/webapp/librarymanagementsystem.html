@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Library Management</title>
+
+<style>
+
+body
+{
+    font-family: Arial;
+    margin:30px;
+}
+
+
+.container
+{
+    width:500px;
+    margin:auto;
+}
+
+
+input
+{
+    width:100%;
+    padding:10px;
+    margin:5px;
+}
+
+
+button
+{
+    padding:8px;
+    margin:5px;
+}
+
+
+.book
+{
+    border:1px solid black;
+    padding:10px;
+    margin:10px;
+}
+
+
+.delete
+{
+    background:red;
+    color:white;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Library Management System</h2>
+
+
+<input id="book"
+placeholder="Book Name">
+
+
+<input id="author"
+placeholder="Author Name">
+
+
+<input id="id"
+placeholder="Book ID">
+
+
+<button id="add">
+Add Book
+</button>
+
+
+<input id="search"
+placeholder="Search Book">
+
+
+<div id="bookList"></div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+let add =
+document.getElementById("add");
+
+
+let list =
+document.getElementById("bookList");
+
+
+
+add.addEventListener("click",function(){
+
+
+
+let book =
+document.getElementById("book").value;
+
+
+let author =
+document.getElementById("author").value;
+
+
+let id =
+document.getElementById("id").value;
+
+
+
+if(book=="" || author=="" || id=="")
+{
+
+alert("All fields required");
+
+return;
+
+}
+
+
+
+let div =
+document.createElement("div");
+
+
+div.className="book";
+
+
+div.innerHTML=
+"Book: "+book+
+"<br>Author: "+author+
+"<br>ID: "+id;
+
+
+
+let btn =
+document.createElement("button");
+
+
+btn.innerHTML="Delete";
+
+
+btn.className="delete";
+
+
+
+btn.addEventListener("click",function(){
+
+div.remove();
+
+});
+
+
+
+div.appendChild(btn);
+
+
+list.appendChild(div);
+
+
+
+});
+
+
+
+
+// Search
+
+
+document.getElementById("search")
+.addEventListener("keyup",function(){
+
+
+
+let text=this.value.toLowerCase();
+
+
+let books =
+document.querySelectorAll(".book");
+
+
+
+books.forEach(function(b){
+
+
+if(b.innerText.toLowerCase().includes(text))
+{
+
+b.style.display="block";
+
+}
+
+else
+{
+
+b.style.display="none";
+
+}
+
+
+});
+
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>

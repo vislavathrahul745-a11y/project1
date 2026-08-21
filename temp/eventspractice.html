@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <div id="special"></div>
+    name:<input id="sp" type="text"/>
+    <!--<button onclick="document.body.style.backgroundColor='green'">click</button>-->
+    <!--<button id="sp" onclick="change()">click</button>-->
+    <button id="b1">click</button>
+
+    <script>
+        let btn=document.getElementById("b1");
+        var spn=document.getElementById("sp");
+        btn.addEventListener("click",change);
+        spn.addEventListener("focus",another);
+        function another(){
+            spn.style.backgroundColor="pink";
+        }
+
+        function change(){
+            document.body.style.backgroundColor="green";
+        }
+    </script>
+</center>
+</body>
+</html>

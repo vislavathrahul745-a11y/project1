@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Student Result Management</title>
+
+
+<style>
+
+body
+{
+    font-family: Arial;
+    margin:30px;
+}
+
+
+.container
+{
+    width:600px;
+    margin:auto;
+}
+
+
+input
+{
+    width:100%;
+    padding:10px;
+    margin:5px;
+}
+
+
+button
+{
+    padding:8px 15px;
+    margin:5px;
+}
+
+
+.result
+{
+    border:1px solid black;
+    padding:10px;
+    margin:10px;
+    border-radius:5px;
+}
+
+
+.delete
+{
+    background:red;
+    color:white;
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Student Result Management</h2>
+
+
+<input id="name"
+placeholder="Student Name">
+
+
+<input id="roll"
+placeholder="Roll Number">
+
+
+<input id="m1"
+placeholder="Subject 1 Marks">
+
+
+<input id="m2"
+placeholder="Subject 2 Marks">
+
+
+<input id="m3"
+placeholder="Subject 3 Marks">
+
+
+
+<button id="add">
+Add Result
+</button>
+
+
+
+<div id="resultList">
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+let add =
+document.getElementById("add");
+
+
+let list =
+document.getElementById("resultList");
+
+
+
+add.addEventListener("click",function(){
+
+
+
+let name =
+document.getElementById("name").value;
+
+
+let roll =
+document.getElementById("roll").value;
+
+
+let m1 =
+Number(document.getElementById("m1").value);
+
+
+let m2 =
+Number(document.getElementById("m2").value);
+
+
+let m3 =
+Number(document.getElementById("m3").value);
+
+
+
+// validation
+
+
+if(name=="" || roll=="" ||
+isNaN(m1) || isNaN(m2) || isNaN(m3))
+{
+
+alert("Enter valid details");
+
+return;
+
+}
+
+
+
+if(m1<0 || m1>100 ||
+m2<0 || m2>100 ||
+m3<0 || m3>100)
+{
+
+alert("Marks should be between 0 and 100");
+
+return;
+
+}
+
+
+
+
+// calculation
+
+
+let total =
+m1+m2+m3;
+
+
+let average =
+total/3;
+
+
+
+let grade;
+
+
+
+if(average>=90)
+{
+
+grade="A";
+
+}
+
+else if(average>=75)
+{
+
+grade="B";
+
+}
+
+else if(average>=50)
+{
+
+grade="C";
+
+}
+
+else
+{
+
+grade="Fail";
+
+}
+
+
+
+
+// create record
+
+
+let div =
+document.createElement("div");
+
+
+div.className="result";
+
+
+
+div.innerHTML =
+
+"Name: "+name+
+"<br>Roll No: "+roll+
+"<br>Total: "+total+
+"<br>Average: "+average.toFixed(2)+
+"<br>Grade: "+grade;
+
+
+
+// delete button
+
+
+let btn =
+document.createElement("button");
+
+
+btn.innerHTML="Delete";
+
+
+btn.className="delete";
+
+
+
+btn.addEventListener("click",function(){
+
+
+div.remove();
+
+
+});
+
+
+
+div.appendChild(btn);
+
+
+
+list.appendChild(div);
+
+
+
+});
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Online Complaint Management</title>
+
+<script>
+
+function validate()
+{
+var name=document.getElementById("name").value;
+var email=document.getElementById("email").value;
+var comments=document.getElementById("comments").value;
+
+var pattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(name=="")
+{
+alert("Enter User Name");
+return false;
+}
+
+if(email=="")
+{
+alert("Enter Email");
+return false;
+}
+
+if(!pattern.test(email))
+{
+alert("Invalid Email");
+return false;
+}
+
+
+if(comments=="")
+{
+alert("Enter Description");
+return false;
+}
+
+return true;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Online Complaint Management</h2>
+
+<form action="insert.php" method="post" onsubmit="return validate()">
+
+User Name:
+<input type="text" id="name" name="username"><br><br>
+
+Email:
+<input type="text" id="email" name="email"><br><br>
+
+
+
+<br><br>
+
+comments:
+
+<textarea id="comments" name="comments"></textarea>
+
+<br><br>
+
+<input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>

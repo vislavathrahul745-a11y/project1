@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Course Registration</title>
+
+<style>
+
+body
+{
+font-family:Arial;
+margin:30px;
+}
+
+
+.container
+{
+width:500px;
+margin:auto;
+}
+
+
+input
+{
+width:100%;
+padding:10px;
+margin:5px;
+}
+
+
+button
+{
+padding:8px;
+margin:5px;
+}
+
+
+.course
+{
+border:1px solid black;
+padding:10px;
+margin:10px;
+}
+
+
+.delete
+{
+background:red;
+color:white;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Course Registration System</h2>
+
+
+<input id="name" placeholder="Student Name">
+
+
+<input id="roll" placeholder="Roll Number">
+
+
+<input id="email" placeholder="Email">
+
+
+<input id="course" placeholder="Course Name">
+
+
+
+<h4>Gender</h4>
+
+<input type="radio" name="gender" value="Male"> Male
+
+<input type="radio" name="gender" value="Female"> Female
+
+
+
+<h4>Skills</h4>
+
+<input type="checkbox" class="skill" value="Java"> Java
+
+<input type="checkbox" class="skill" value="HTML"> HTML
+
+<input type="checkbox" class="skill" value="CSS"> CSS
+
+<input type="checkbox" class="skill" value="JavaScript"> JavaScript
+
+
+
+<br>
+
+
+<button id="add">
+Register
+</button>
+
+
+
+<input id="search" placeholder="Search Course">
+
+
+
+<div id="list">
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let add=document.getElementById("add");
+
+
+let list=document.getElementById("list");
+
+
+
+add.addEventListener("click",function(){
+
+
+
+let name=document.getElementById("name").value;
+
+
+let roll=document.getElementById("roll").value;
+
+
+let email=document.getElementById("email").value;
+
+
+let course=document.getElementById("course").value;
+
+
+
+let gender=document.querySelector(
+'input[name="gender"]:checked'
+);
+
+
+
+let skills=[];
+
+
+document.querySelectorAll(".skill:checked")
+.forEach(function(s){
+
+skills.push(s.value);
+
+});
+
+
+
+
+if(name=="" || roll=="" || email=="" || course=="" || gender==null)
+{
+
+alert("All fields required");
+
+return;
+
+}
+
+
+
+let div=document.createElement("div");
+
+
+div.className="course";
+
+
+
+div.innerHTML=
+
+"Student: "+name+
+"<br>Roll No: "+roll+
+"<br>Email: "+email+
+"<br>Course: "+course+
+"<br>Gender: "+gender.value+
+"<br>Skills: "+skills.join(", ");
+
+
+
+
+
+let btn=document.createElement("button");
+
+
+btn.innerHTML="Delete";
+
+
+btn.className="delete";
+
+
+
+btn.addEventListener("click",function(){
+
+div.remove();
+
+});
+
+
+
+div.appendChild(btn);
+
+
+list.appendChild(div);
+
+
+
+});
+
+
+
+
+
+document.getElementById("search")
+.addEventListener("keyup",function(){
+
+
+let text=this.value.toLowerCase();
+
+
+
+let data=document.querySelectorAll(".course");
+
+
+
+data.forEach(function(d){
+
+
+if(d.innerText.toLowerCase().includes(text))
+{
+
+d.style.display="block";
+
+}
+
+else
+{
+
+d.style.display="none";
+
+}
+
+
+});
+
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>

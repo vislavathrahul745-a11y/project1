@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Contact Book</title>
+
+<style>
+
+body{
+
+    font-family:Arial;
+    background:#f2f2f2;
+
+}
+
+
+.container{
+
+    width:450px;
+    margin:auto;
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+
+}
+
+
+h2{
+
+    text-align:center;
+    color:blue;
+
+}
+
+
+input{
+
+    width:95%;
+    padding:10px;
+    margin:8px;
+
+}
+
+
+button{
+
+    padding:10px;
+    width:100%;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+
+.contact{
+
+    background:#eeeeee;
+    padding:15px;
+    margin-top:15px;
+    border-radius:8px;
+
+}
+
+
+.delete{
+
+    background:red;
+    margin-top:10px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Contact Book</h2>
+
+
+<input type="text" id="name" placeholder="Enter Name">
+
+
+<input type="text" id="phone" placeholder="Enter Phone">
+
+
+<input type="text" id="email" placeholder="Enter Email">
+
+
+<button onclick="addContact()">
+
+Save Contact
+
+</button>
+
+
+<div id="contactList"></div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function addContact()
+{
+
+
+let name=document.getElementById("name").value;
+
+let phone=document.getElementById("phone").value;
+
+let email=document.getElementById("email").value;
+
+
+
+if(name=="" || phone=="" || email=="")
+{
+
+alert("Fill all fields");
+
+return;
+
+}
+
+
+
+if(isNaN(phone))
+{
+
+alert("Phone number must be numeric");
+
+return;
+
+}
+
+
+
+let div=document.createElement("div");
+
+div.className="contact";
+
+
+
+let details=document.createElement("p");
+
+
+details.innerHTML=
+
+"<b>Name:</b> "+name+
+"<br><b>Phone:</b> "+phone+
+"<br><b>Email:</b> "+email;
+
+
+
+let btn=document.createElement("button");
+
+
+btn.innerHTML="Delete";
+
+btn.className="delete";
+
+
+
+btn.onclick=function()
+{
+
+div.remove();
+
+};
+
+
+
+div.appendChild(details);
+
+div.appendChild(btn);
+
+
+
+document.getElementById("contactList")
+.appendChild(div);
+
+
+
+document.getElementById("name").value="";
+
+document.getElementById("phone").value="";
+
+document.getElementById("email").value="";
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

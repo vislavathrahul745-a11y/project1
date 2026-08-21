@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Product Cart</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color: #f2f2f2;
+    padding:20px;
+}
+
+
+.container{
+
+    width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+
+}
+
+
+input{
+
+    width:90%;
+    padding:10px;
+    margin:5px;
+
+}
+
+
+button{
+
+    padding:10px 15px;
+    cursor:pointer;
+
+}
+
+
+#cartList{
+
+    margin-top:20px;
+
+}
+
+
+.product{
+
+    background:#eee;
+    padding:15px;
+    margin:10px 0;
+    border-radius:8px;
+
+}
+
+
+.removeBtn{
+
+    background:red;
+    color:white;
+    border:none;
+    float:right;
+
+}
+
+
+.total{
+
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Product Cart</h2>
+
+
+<input 
+type="text" 
+id="productName" 
+placeholder="Enter Product Name">
+
+
+<input 
+type="text" 
+id="productPrice" 
+placeholder="Enter Price">
+
+
+<button onclick="addProduct()">
+Add Product
+</button>
+
+
+<div id="cartList">
+
+</div>
+
+
+<div class="total">
+
+Total Price: ₹<span id="totalPrice">0</span>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let total = 0;
+
+
+
+function addProduct(){
+
+
+    let name = document.getElementById("productName").value;
+
+    let price = document.getElementById("productPrice").value;
+
+
+
+    // validation
+
+    if(name=="" || price==""){
+
+        alert("Please fill all fields");
+
+        return;
+
+    }
+
+
+
+    if(isNaN(price)){
+
+        alert("Price must be numeric");
+
+        return;
+
+    }
+
+
+
+    price = Number(price);
+
+
+
+    // create product div
+
+    let product = document.createElement("div");
+
+    product.className="product";
+
+
+
+    product.innerHTML = `
+
+    ${name} - ₹${price}
+
+    <button class="removeBtn">
+    Remove
+    </button>
+
+    `;
+
+
+
+    // add product to cart
+
+    document
+    .getElementById("cartList")
+    .appendChild(product);
+
+
+
+    // update total
+
+    total = total + price;
+
+    document.getElementById("totalPrice").innerHTML = total;
+
+
+
+    // remove button event
+
+    product
+    .querySelector(".removeBtn")
+    .onclick=function(){
+
+
+        product.remove();
+
+
+        total = total - price;
+
+
+        document
+        .getElementById("totalPrice")
+        .innerHTML = total;
+
+
+    };
+
+
+
+    // clear inputs
+
+    document.getElementById("productName").value="";
+
+    document.getElementById("productPrice").value="";
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

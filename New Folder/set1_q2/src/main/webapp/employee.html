@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Employee Registration</title>
+
+
+<script>
+
+function validateForm(){
+
+
+let email=document.forms["empForm"]["email"].value;
+
+let id=document.forms["empForm"]["id"].value;
+
+
+
+// Email validation
+
+let emailPattern =
+ /^[a-zA-Z0-9._]+@[a-zA-Z]+\.[a-zA-Z]+$/;
+
+
+
+if(!emailPattern.test(email))
+{
+
+alert("Enter valid email");
+
+return false;
+
+}
+
+
+// ID numeric validation
+
+if(isNaN(id))
+{
+
+alert("Employee ID must be numeric");
+
+return false;
+
+}
+
+
+return true;
+
+
+}
+
+
+</script>
+
+
+</head>
+
+
+
+<body>
+
+
+<h2>Employee Registration</h2>
+
+
+
+<form name="empForm" 
+action="insertEmployee.jsp"
+method="post"
+onsubmit="return validateForm()">
+
+
+
+Employee Name:
+
+<input type="text" name="name" required>
+
+<br><br>
+
+
+
+Employee ID:
+
+<input type="text" name="id" required>
+
+<br><br>
+
+
+
+Email:
+
+<input type="text" name="email" required>
+
+<br><br>
+
+
+
+Department:
+
+<input type="text" name="dept" required>
+
+<br><br>
+
+
+
+<input type="submit" value="Register">
+
+
+</form>
+
+
+</body>
+
+
+</html>

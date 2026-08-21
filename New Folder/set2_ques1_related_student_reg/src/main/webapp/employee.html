@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Employee Management</title>
+
+
+<style>
+
+
+body{
+
+font-family:Arial;
+background:#f2f2f2;
+
+}
+
+
+.container{
+
+width:450px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+
+}
+
+
+input{
+
+width:90%;
+padding:10px;
+margin:5px;
+
+}
+
+
+button{
+
+padding:10px;
+margin:5px;
+
+cursor:pointer;
+
+}
+
+
+.employee{
+
+background:#ddd;
+padding:15px;
+margin:10px;
+border-radius:8px;
+
+}
+
+
+.delete{
+
+background:red;
+color:white;
+border:none;
+
+}
+
+
+.summary{
+
+font-size:18px;
+font-weight:bold;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Employee Management System</h2>
+
+
+
+<input 
+type="text" 
+id="empName"
+placeholder="Employee Name">
+
+
+
+<input 
+type="text"
+id="empId"
+placeholder="Employee ID">
+
+
+
+<input 
+type="text"
+id="salary"
+placeholder="Salary">
+
+
+
+<button onclick="addEmployee()">
+
+Add Employee
+
+</button>
+
+
+
+<div class="summary">
+
+
+<p id="total">
+
+Total Employees:0
+
+</p>
+
+
+<p id="average">
+
+Average Salary:0
+
+</p>
+
+
+</div>
+
+
+
+<div id="employeeList">
+
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+let count=0;
+
+let totalSalary=0;
+
+
+
+function addEmployee(){
+
+
+
+let name =
+document.getElementById("empName").value;
+
+
+let id =
+document.getElementById("empId").value;
+
+
+let salary =
+document.getElementById("salary").value;
+
+
+
+
+// validation
+
+
+if(name=="" || id=="" || salary==""){
+
+
+alert("Please fill all fields");
+
+return;
+
+
+}
+
+
+
+if(isNaN(salary)){
+
+
+alert("Salary must be numeric");
+
+return;
+
+
+}
+
+
+
+salary=Number(salary);
+
+
+
+// create employee card
+
+
+let emp =
+document.createElement("div");
+
+
+emp.className="employee";
+
+
+
+emp.innerHTML=
+
+
+`
+
+Employee Name : ${name}
+
+<br>
+
+Employee ID : ${id}
+
+<br>
+
+Salary : ₹${salary}
+
+
+<br><br>
+
+
+<button class="delete">
+
+Delete
+
+</button>
+
+
+`;
+
+
+
+// add to list
+
+
+document
+.getElementById("employeeList")
+.appendChild(emp);
+
+
+
+// update values
+
+
+count++;
+
+totalSalary += salary;
+
+
+
+updateSummary();
+
+
+
+// delete event
+
+
+emp
+.querySelector(".delete")
+.onclick=function(){
+
+
+emp.remove();
+
+
+count--;
+
+totalSalary -= salary;
+
+
+updateSummary();
+
+
+};
+
+
+
+clearInputs();
+
+
+}
+
+
+
+
+function updateSummary(){
+
+
+document.getElementById("total")
+.innerHTML=
+
+"Total Employees:"+count;
+
+
+
+let avg=0;
+
+
+if(count>0){
+
+avg=totalSalary/count;
+
+}
+
+
+
+document.getElementById("average")
+.innerHTML=
+
+"Average Salary:"+avg;
+
+
+}
+
+
+
+
+function clearInputs(){
+
+
+document.getElementById("empName").value="";
+
+
+document.getElementById("empId").value="";
+
+
+document.getElementById("salary").value="";
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+
+</html>

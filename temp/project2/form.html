@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Form</title>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form action="form_values.php" method="post" enctype="multipart/form-data">
+
+Name:
+<input type="text" name="name">
+<br><br>
+
+
+Email:
+<input type="email" name="email">
+<br><br>
+
+
+Password:
+<input type="password" name="password">
+<br><br>
+
+
+Languages:
+<br>
+
+<input type="checkbox" name="languages[]" value="English">
+English
+
+<input type="checkbox" name="languages[]" value="Hindi">
+Hindi
+
+<input type="checkbox" name="languages[]" value="Telugu">
+Telugu
+
+<br><br>
+
+
+State:
+
+<select name="state">
+
+<option value="AP">
+Andhra Pradesh
+</option>
+
+<option value="TS">
+Telangana
+</option>
+
+<option value="TN">
+Tamil Nadu
+</option>
+
+</select>
+
+<br><br>
+
+
+Address:
+<br>
+
+<textarea name="address"></textarea>
+
+<br><br>
+
+
+Upload File:
+
+<input type="file" name="file">
+
+<br><br>
+
+
+<input type="submit" value="Submit">
+
+
+</form>
+
+</body>
+
+</html>

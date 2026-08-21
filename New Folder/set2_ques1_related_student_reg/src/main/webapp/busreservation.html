@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Bus Reservation</title>
+
+
+<style>
+
+
+body{
+
+font-family:Arial;
+background:#f2f2f2;
+
+}
+
+
+.container{
+
+width:650px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+
+}
+
+
+
+h2{
+
+text-align:center;
+color:blue;
+
+}
+
+
+
+label{
+
+font-weight:bold;
+
+}
+
+
+
+input{
+
+width:95%;
+padding:8px;
+margin:8px 0;
+
+}
+
+
+
+button{
+
+background:green;
+color:white;
+padding:10px;
+border:none;
+cursor:pointer;
+
+}
+
+
+
+.delete{
+
+background:red;
+
+}
+
+
+
+table{
+
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+
+}
+
+
+
+th,td{
+
+border:1px solid black;
+padding:8px;
+text-align:center;
+
+}
+
+
+
+#error{
+
+color:red;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+<h2>Bus Reservation Form</h2>
+
+
+
+<label>Passenger Name</label>
+
+<input type="text" id="name">
+
+
+
+<label>Ticket Number</label>
+
+<input type="text" id="ticket">
+
+
+
+<label>Email</label>
+
+<input type="text" id="email">
+
+
+
+<label>Phone Number</label>
+
+<input type="text" id="phone">
+
+
+
+<label>Source</label>
+
+<input type="text" id="source">
+
+
+
+<label>Destination</label>
+
+<input type="text" id="destination">
+
+
+
+<label>Seat Type</label>
+
+<br>
+
+
+<input type="radio" name="seat" value="Window">
+
+Window
+
+
+<input type="radio" name="seat" value="Normal">
+
+Normal
+
+
+<input type="radio" name="seat" value="Sleeper">
+
+Sleeper
+
+
+
+<br><br>
+
+
+
+<label>Gender</label>
+
+<br>
+
+
+<input type="radio" name="gender" value="Male">
+
+Male
+
+
+<input type="radio" name="gender" value="Female">
+
+Female
+
+
+
+<p id="error"></p>
+
+
+
+<button onclick="addPassenger()">
+
+Add Passenger
+
+</button>
+
+
+
+
+<h2>Search Passenger</h2>
+
+
+
+<input type="text"
+
+id="search"
+
+placeholder="Search Name / Ticket / Source"
+
+onkeyup="searchPassenger()">
+
+
+
+
+
+<h2>Passenger Details</h2>
+
+
+
+<table id="table">
+
+
+<tr>
+
+
+<th>Name</th>
+
+<th>Ticket No</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Source</th>
+
+<th>Destination</th>
+
+<th>Seat</th>
+
+<th>Gender</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+
+</table>
+
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+
+function addPassenger(){
+
+
+
+let name =
+document.getElementById("name").value;
+
+
+let ticket =
+document.getElementById("ticket").value;
+
+
+let email =
+document.getElementById("email").value;
+
+
+let phone =
+document.getElementById("phone").value;
+
+
+let source =
+document.getElementById("source").value;
+
+
+let destination =
+document.getElementById("destination").value;
+
+
+
+let seat =
+document.querySelector(
+'input[name="seat"]:checked'
+);
+
+
+
+let gender =
+document.querySelector(
+'input[name="gender"]:checked'
+);
+
+
+
+let error =
+document.getElementById("error");
+
+
+
+
+
+// mandatory validation
+
+
+if(name=="" || ticket=="" || email=="" 
+|| phone=="" || source=="" 
+|| destination=="" 
+|| seat==null || gender==null)
+
+{
+
+error.innerHTML="All Fields are Mandatory";
+
+return;
+
+}
+
+
+
+
+
+// email validation
+
+
+let emailCheck =
+/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+
+
+if(!email.match(emailCheck))
+
+{
+
+error.innerHTML="Invalid Email";
+
+return;
+
+}
+
+
+
+
+
+// ticket validation
+
+
+let ticketCheck =
+/^[A-Za-z0-9]+$/;
+
+
+
+if(!ticket.match(ticketCheck))
+
+{
+
+error.innerHTML="Ticket Number must be Alphanumeric";
+
+return;
+
+}
+
+
+
+
+
+// phone validation
+
+
+let phoneCheck =
+/^[0-9]{10}$/;
+
+
+
+if(!phone.match(phoneCheck))
+
+{
+
+error.innerHTML="Phone Number must contain 10 digits";
+
+return;
+
+}
+
+
+
+
+// DOM table creation
+
+
+let table =
+document.getElementById("table");
+
+
+
+let row =
+table.insertRow();
+
+
+
+row.insertCell(0).innerHTML=name;
+
+
+row.insertCell(1).innerHTML=ticket;
+
+
+row.insertCell(2).innerHTML=email;
+
+
+row.insertCell(3).innerHTML=phone;
+
+
+row.insertCell(4).innerHTML=source;
+
+
+row.insertCell(5).innerHTML=destination;
+
+
+row.insertCell(6).innerHTML=seat.value;
+
+
+row.insertCell(7).innerHTML=gender.value;
+
+
+
+row.insertCell(8).innerHTML=
+
+`
+
+<button class="delete"
+
+onclick="deleteData(this)">
+
+Delete
+
+</button>
+
+`;
+
+
+
+error.innerHTML="";
+
+
+
+// reset
+
+document.getElementById("name").value="";
+
+document.getElementById("ticket").value="";
+
+document.getElementById("email").value="";
+
+document.getElementById("phone").value="";
+
+document.getElementById("source").value="";
+
+document.getElementById("destination").value="";
+
+}
+
+
+
+
+// delete function
+
+
+function deleteData(btn){
+
+
+let row=
+
+btn.parentNode.parentNode;
+
+
+
+row.remove();
+
+
+}
+
+
+
+
+
+// search function
+
+
+function searchPassenger(){
+
+
+
+let search =
+
+document.getElementById("search")
+
+.value.toLowerCase();
+
+
+
+let rows =
+
+document.querySelectorAll("#table tr");
+
+
+
+for(let i=1;i<rows.length;i++){
+
+
+let data =
+
+rows[i].innerHTML.toLowerCase();
+
+
+
+if(data.includes(search))
+
+{
+
+rows[i].style.display="";
+
+}
+
+
+else
+
+{
+
+rows[i].style.display="none";
+
+}
+
+
+}
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

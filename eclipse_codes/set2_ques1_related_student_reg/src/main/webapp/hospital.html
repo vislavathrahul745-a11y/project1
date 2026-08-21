@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Hospital Patient Management</title>
+
+
+<style>
+
+body
+{
+    font-family: Arial;
+    margin:30px;
+}
+
+
+.container
+{
+    width:600px;
+    margin:auto;
+}
+
+
+input
+{
+    width:100%;
+    padding:10px;
+    margin:5px;
+}
+
+
+button
+{
+    padding:8px 15px;
+    margin:5px;
+}
+
+
+.patient
+{
+    border:1px solid black;
+    padding:10px;
+    margin:10px;
+    border-radius:5px;
+}
+
+
+.delete
+{
+    background:red;
+    color:white;
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Hospital Patient Management</h2>
+
+
+<input 
+id="name"
+placeholder="Patient Name">
+
+
+<input 
+id="pid"
+placeholder="Patient ID">
+
+
+<input 
+id="age"
+placeholder="Patient Age">
+
+
+<input 
+id="disease"
+placeholder="Disease">
+
+
+
+<button id="add">
+
+Add Patient
+
+</button>
+
+
+
+<br>
+
+
+<input 
+id="search"
+placeholder="Search Patient">
+
+
+
+<div id="patientList">
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+let addBtn =
+document.getElementById("add");
+
+
+let list =
+document.getElementById("patientList");
+
+
+
+addBtn.addEventListener("click",function(){
+
+
+
+let name =
+document.getElementById("name").value;
+
+
+let pid =
+document.getElementById("pid").value;
+
+
+let age =
+document.getElementById("age").value;
+
+
+let disease =
+document.getElementById("disease").value;
+
+
+
+// validation
+
+
+if(name=="" || pid=="" || age=="" || disease=="")
+{
+
+alert("All fields are required");
+
+return;
+
+}
+
+
+
+if(isNaN(age))
+{
+
+alert("Age must be numeric");
+
+return;
+
+}
+
+
+
+// create patient record
+
+
+let div =
+document.createElement("div");
+
+
+div.className="patient";
+
+
+
+div.innerHTML =
+
+"Patient Name: "+name+
+"<br>Patient ID: "+pid+
+"<br>Age: "+age+
+"<br>Disease: "+disease;
+
+
+
+// delete button
+
+
+let btn =
+document.createElement("button");
+
+
+btn.innerHTML="Delete";
+
+
+btn.className="delete";
+
+
+
+btn.addEventListener("click",function(){
+
+
+div.remove();
+
+
+});
+
+
+
+div.appendChild(btn);
+
+
+
+list.appendChild(div);
+
+
+
+});
+
+
+
+
+// Search feature
+
+
+document.getElementById("search")
+.addEventListener("keyup",function(){
+
+
+
+let value =
+this.value.toLowerCase();
+
+
+
+let patients =
+document.querySelectorAll(".patient");
+
+
+
+patients.forEach(function(p){
+
+
+
+let data =
+p.innerText.toLowerCase();
+
+
+
+if(data.includes(value))
+{
+
+p.style.display="block";
+
+}
+
+else
+{
+
+p.style.display="none";
+
+}
+
+
+});
+
+
+});
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

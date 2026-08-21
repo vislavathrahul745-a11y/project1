@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Hotel Booking</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+}
+
+.container{
+width:650px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+h2{
+text-align:center;
+color:blue;
+}
+
+label{
+font-weight:bold;
+}
+
+input{
+width:95%;
+padding:8px;
+margin:8px 0;
+}
+
+button{
+background:green;
+color:white;
+padding:10px;
+border:none;
+cursor:pointer;
+}
+
+.delete{
+background:red;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid black;
+padding:8px;
+text-align:center;
+}
+
+#error{
+color:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Hotel Booking Form</h2>
+
+<label>Customer Name</label>
+<input type="text" id="name">
+
+<label>Booking ID</label>
+<input type="text" id="bid">
+
+<label>Email</label>
+<input type="text" id="email">
+
+<label>Phone Number</label>
+<input type="text" id="phone">
+
+<label>Room Type</label><br>
+
+<input type="radio" name="room" value="AC"> AC
+<input type="radio" name="room" value="Non AC"> Non AC
+<input type="radio" name="room" value="Suite"> Suite
+
+<br><br>
+
+<label>Gender</label><br>
+
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+
+<br><br>
+
+<label>Facilities</label><br>
+
+<input type="checkbox" name="facility" value="WiFi"> WiFi
+<input type="checkbox" name="facility" value="Breakfast"> Breakfast
+<input type="checkbox" name="facility" value="Swimming Pool"> Swimming Pool
+
+<p id="error"></p>
+
+<button onclick="addBooking()">Add Booking</button>
+
+<h2>Search Booking</h2>
+
+<input type="text" id="search"
+placeholder="Search Name / Booking ID / Room"
+onkeyup="searchBooking()">
+
+<h2>Booking Details</h2>
+
+<table id="table">
+
+<tr>
+
+<th>Name</th>
+<th>Booking ID</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Room</th>
+<th>Gender</th>
+<th>Facilities</th>
+<th>Action</th>
+
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function addBooking(){
+
+let name=document.getElementById("name").value;
+let bid=document.getElementById("bid").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+
+let room=document.querySelector('input[name="room"]:checked');
+let gender=document.querySelector('input[name="gender"]:checked');
+let facility=document.querySelectorAll('input[name="facility"]:checked');
+
+let error=document.getElementById("error");
+
+if(name==""||bid==""||email==""||phone==""||
+room==null||gender==null||facility.length==0){
+
+error.innerHTML="All Fields are Mandatory";
+return;
+
+}
+
+let emailCheck=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(!email.match(emailCheck)){
+
+error.innerHTML="Invalid Email";
+return;
+
+}
+
+let idCheck=/^[A-Za-z0-9]+$/;
+
+if(!bid.match(idCheck)){
+
+error.innerHTML="Booking ID must be Alphanumeric";
+return;
+
+}
+
+let phoneCheck=/^[0-9]{10}$/;
+
+if(!phone.match(phoneCheck)){
+
+error.innerHTML="Phone Number must contain 10 digits";
+return;
+
+}
+
+let facilities="";
+
+facility.forEach(function(i){
+
+facilities+=i.value+" ";
+
+});
+
+let table=document.getElementById("table");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=name;
+row.insertCell(1).innerHTML=bid;
+row.insertCell(2).innerHTML=email;
+row.insertCell(3).innerHTML=phone;
+row.insertCell(4).innerHTML=room.value;
+row.insertCell(5).innerHTML=gender.value;
+row.insertCell(6).innerHTML=facilities;
+
+row.insertCell(7).innerHTML=
+`<button class="delete"
+onclick="deleteData(this)">
+Delete
+</button>`;
+
+error.innerHTML="";
+
+document.getElementById("name").value="";
+document.getElementById("bid").value="";
+document.getElementById("email").value="";
+document.getElementById("phone").value="";
+
+document.querySelectorAll('input[name="room"]').forEach(function(r){
+r.checked=false;
+});
+
+document.querySelectorAll('input[name="gender"]').forEach(function(g){
+g.checked=false;
+});
+
+document.querySelectorAll('input[name="facility"]').forEach(function(f){
+f.checked=false;
+});
+
+}
+
+function deleteData(btn){
+
+let row=btn.parentNode.parentNode;
+
+row.remove();
+
+}
+
+function searchBooking(){
+
+let search=document.getElementById("search").value.toLowerCase();
+
+let rows=document.querySelectorAll("#table tr");
+
+for(let i=1;i<rows.length;i++){
+
+let data=rows[i].innerHTML.toLowerCase();
+
+if(data.includes(search))
+rows[i].style.display="";
+else
+rows[i].style.display="none";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

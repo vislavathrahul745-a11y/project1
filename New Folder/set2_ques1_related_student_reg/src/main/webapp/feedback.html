@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Feedback Form</title>
+
+
+<style>
+
+
+body{
+
+    font-family:Arial;
+    background:#f2f2f2;
+
+}
+
+
+.container{
+
+    width:400px;
+    margin:auto;
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+
+}
+
+
+h2{
+
+    text-align:center;
+    color:blue;
+
+}
+
+
+input, textarea, select{
+
+    width:95%;
+    padding:10px;
+    margin:8px;
+
+}
+
+
+textarea{
+
+    height:80px;
+
+}
+
+
+button{
+
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+
+button:hover{
+
+    background:darkgreen;
+
+}
+
+
+
+#output{
+
+    margin-top:20px;
+    background:#eee;
+    padding:15px;
+    border-radius:8px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Feedback Form</h2>
+
+
+<input type="text" id="name" placeholder="Enter Name">
+
+
+<input type="text" id="email" placeholder="Enter Email">
+
+
+<select id="rating">
+
+<option value="">Select Rating</option>
+
+<option>⭐⭐⭐⭐⭐</option>
+
+<option>⭐⭐⭐⭐</option>
+
+<option>⭐⭐⭐</option>
+
+<option>⭐⭐</option>
+
+<option>⭐</option>
+
+
+</select>
+
+
+
+<textarea id="feedback" placeholder="Enter Feedback"></textarea>
+
+
+
+<button onclick="submitFeedback()">
+
+Submit Feedback
+
+</button>
+
+
+<div id="output"></div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+function submitFeedback()
+{
+
+
+let name=document.getElementById("name").value;
+
+let email=document.getElementById("email").value;
+
+let rating=document.getElementById("rating").value;
+
+let feedback=document.getElementById("feedback").value;
+
+
+
+if(name=="" || email=="" || rating=="" || feedback=="")
+{
+
+alert("Please fill all fields");
+
+return;
+
+}
+
+
+
+if(!email.includes("@"))
+{
+
+alert("Enter valid email");
+
+return;
+
+}
+
+
+
+document.getElementById("output").innerHTML=
+
+
+"<h3>Thank You!</h3>"+
+
+"<p><b>Name:</b> "+name+"</p>"+
+
+"<p><b>Email:</b> "+email+"</p>"+
+
+"<p><b>Rating:</b> "+rating+"</p>"+
+
+"<p><b>Feedback:</b> "+feedback+"</p>"+
+
+"<h4>Feedback Submitted Successfully</h4>";
+
+
+
+}
+
+
+</script>
+
+
+</body>
+
+
+</html>

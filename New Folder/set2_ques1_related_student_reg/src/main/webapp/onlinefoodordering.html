@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Food Ordering System</title>
+
+
+<style>
+
+
+body
+{
+    font-family: Arial;
+    margin:30px;
+}
+
+
+.container
+{
+    width:500px;
+    margin:auto;
+}
+
+
+input
+{
+    width:100%;
+    padding:10px;
+    margin:5px;
+}
+
+
+button
+{
+    padding:8px 15px;
+    margin:5px;
+}
+
+
+.item
+{
+    border:1px solid black;
+    padding:10px;
+    margin:10px;
+    border-radius:5px;
+}
+
+
+.delete
+{
+    background:red;
+    color:white;
+    border:none;
+}
+
+
+#total
+{
+    font-size:20px;
+    font-weight:bold;
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Online Food Ordering System</h2>
+
+
+<input 
+id="food"
+placeholder="Food Name">
+
+
+<input 
+id="price"
+placeholder="Food Price">
+
+
+
+<button id="add">
+
+Add Food
+
+</button>
+
+
+
+<h3>Cart Items</h3>
+
+
+<div id="cart">
+
+</div>
+
+
+<p id="total">
+
+Total: 0
+
+</p>
+
+
+
+</div>
+
+
+
+<script>
+
+
+
+let addBtn =
+document.getElementById("add");
+
+
+let cart =
+document.getElementById("cart");
+
+
+let total =
+document.getElementById("total");
+
+
+
+let amount=0;
+
+
+
+addBtn.addEventListener("click",function(){
+
+
+
+let food =
+document.getElementById("food").value;
+
+
+let price =
+document.getElementById("price").value;
+
+
+
+if(food=="" || price=="")
+{
+
+alert("Fields are required");
+
+return;
+
+}
+
+
+
+if(isNaN(price))
+{
+
+alert("Price must be numeric");
+
+return;
+
+}
+
+
+
+// create item
+
+
+let div =
+document.createElement("div");
+
+
+div.className="item";
+
+
+div.innerHTML=
+food+" - ₹"+price;
+
+
+
+let btn =
+document.createElement("button");
+
+
+btn.innerHTML="Remove";
+
+
+btn.className="delete";
+
+
+
+
+// remove item
+
+
+btn.addEventListener("click",function(){
+
+
+amount =
+amount - Number(price);
+
+
+total.innerHTML=
+"Total: ₹"+amount;
+
+
+
+div.remove();
+
+
+});
+
+
+
+div.appendChild(btn);
+
+
+cart.appendChild(div);
+
+
+
+// total calculation
+
+
+amount =
+amount + Number(price);
+
+
+total.innerHTML=
+"Total: ₹"+amount;
+
+
+
+// clear
+
+
+document.getElementById("food").value="";
+
+document.getElementById("price").value="";
+
+
+
+});
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

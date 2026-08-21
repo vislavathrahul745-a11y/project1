@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Event Registration</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+}
+
+.container{
+width:600px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+}
+
+h2{
+text-align:center;
+color:blue;
+}
+
+label{
+font-weight:bold;
+}
+
+input{
+width:95%;
+padding:8px;
+margin:8px 0;
+}
+
+button{
+background:green;
+color:white;
+padding:10px;
+border:none;
+cursor:pointer;
+}
+
+.delete{
+background:red;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid black;
+padding:8px;
+text-align:center;
+}
+
+#error{
+color:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Event Registration Form</h2>
+
+<label>Participant Name</label>
+<input type="text" id="name">
+
+<label>Participant ID</label>
+<input type="text" id="id">
+
+<label>Email</label>
+<input type="text" id="email">
+
+<label>Phone Number</label>
+<input type="text" id="phone">
+
+<label>Event Type</label>
+<br>
+
+<input type="radio" name="event" value="Technical"> Technical
+<input type="radio" name="event" value="Cultural"> Cultural
+<input type="radio" name="event" value="Sports"> Sports
+
+<br><br>
+
+<label>Gender</label>
+<br>
+
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+
+<br><br>
+
+<label>Interests</label>
+<br>
+
+<input type="checkbox" name="interest" value="Coding"> Coding
+<input type="checkbox" name="interest" value="Music"> Music
+<input type="checkbox" name="interest" value="Dance"> Dance
+
+<p id="error"></p>
+
+<button onclick="addParticipant()">
+Add Participant
+</button>
+
+<h2>Search Participant</h2>
+
+<input
+type="text"
+id="search"
+placeholder="Search Name, ID or Event"
+onkeyup="searchParticipant()">
+
+<h2>Participant Details</h2>
+
+<table id="table">
+
+<tr>
+
+<th>Name</th>
+<th>ID</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Event</th>
+<th>Gender</th>
+<th>Interest</th>
+<th>Action</th>
+
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function addParticipant(){
+
+let name=document.getElementById("name").value;
+
+let id=document.getElementById("id").value;
+
+let email=document.getElementById("email").value;
+
+let phone=document.getElementById("phone").value;
+
+let event=document.querySelector(
+'input[name="event"]:checked'
+);
+
+let gender=document.querySelector(
+'input[name="gender"]:checked'
+);
+
+let interest=document.querySelectorAll(
+'input[name="interest"]:checked'
+);
+
+let error=document.getElementById("error");
+
+
+// Mandatory Validation
+
+if(name=="" || id=="" || email=="" || phone==""
+|| event==null || gender==null
+|| interest.length==0){
+
+error.innerHTML="All Fields are Mandatory";
+return;
+
+}
+
+
+// Email Validation
+
+let emailCheck=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(!email.match(emailCheck)){
+
+error.innerHTML="Invalid Email Format";
+return;
+
+}
+
+
+// ID Validation
+
+let idCheck=/^[a-zA-Z0-9]+$/;
+
+if(!id.match(idCheck)){
+
+error.innerHTML="Participant ID must be Alphanumeric";
+return;
+
+}
+
+
+// Phone Validation
+
+let phoneCheck=/^[0-9]{10}$/;
+
+if(!phone.match(phoneCheck)){
+
+error.innerHTML="Phone Number must contain 10 digits";
+return;
+
+}
+
+
+// Checkbox Values
+
+let interests="";
+
+interest.forEach(function(i){
+
+interests += i.value + " ";
+
+});
+
+
+// Insert Row
+
+let table=document.getElementById("table");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=name;
+
+row.insertCell(1).innerHTML=id;
+
+row.insertCell(2).innerHTML=email;
+
+row.insertCell(3).innerHTML=phone;
+
+row.insertCell(4).innerHTML=event.value;
+
+row.insertCell(5).innerHTML=gender.value;
+
+row.insertCell(6).innerHTML=interests;
+
+row.insertCell(7).innerHTML=
+`
+<button class="delete"
+onclick="deleteData(this)">
+Delete
+</button>
+`;
+
+error.innerHTML="";
+
+
+// Reset Form
+
+document.getElementById("name").value="";
+
+document.getElementById("id").value="";
+
+document.getElementById("email").value="";
+
+document.getElementById("phone").value="";
+
+document.querySelectorAll('input[name="event"]').forEach(function(e){
+e.checked=false;
+});
+
+document.querySelectorAll('input[name="gender"]').forEach(function(g){
+g.checked=false;
+});
+
+document.querySelectorAll('input[name="interest"]').forEach(function(i){
+i.checked=false;
+});
+
+}
+
+
+// Delete Function
+
+function deleteData(btn){
+
+let row=btn.parentNode.parentNode;
+
+row.remove();
+
+}
+
+
+// Search Function
+
+function searchParticipant(){
+
+let search=document.getElementById("search").value.toLowerCase();
+
+let rows=document.querySelectorAll("#table tr");
+
+for(let i=1;i<rows.length;i++){
+
+let data=rows[i].innerHTML.toLowerCase();
+
+if(data.includes(search)){
+
+rows[i].style.display="";
+
+}
+else{
+
+rows[i].style.display="none";
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

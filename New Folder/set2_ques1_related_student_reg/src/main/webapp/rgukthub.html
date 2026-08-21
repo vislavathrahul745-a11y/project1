@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>RGUKT Hub Application</title>
+
+
+<style>
+
+body{
+
+font-family:Arial;
+background:#f2f2f2;
+
+}
+
+
+.container{
+
+width:500px;
+margin:auto;
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+
+}
+
+
+h2{
+
+text-align:center;
+color:blue;
+
+}
+
+
+input,select{
+
+width:95%;
+padding:10px;
+margin:8px;
+
+}
+
+
+button{
+
+width:100%;
+padding:10px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+
+}
+
+
+.student{
+
+background:#eeeeee;
+padding:15px;
+margin-top:15px;
+border-radius:8px;
+
+}
+
+
+.delete{
+
+background:red;
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>RGUKT Hub Application</h2>
+
+
+<input type="text" id="name"
+placeholder="Student Name">
+
+
+<input type="text" id="roll"
+placeholder="Roll Number">
+
+
+<select id="branch">
+
+<option value="">Select Branch</option>
+
+<option>CSE</option>
+
+<option>ECE</option>
+
+<option>EEE</option>
+
+<option>MECH</option>
+
+</select>
+
+
+
+<button onclick="addStudent()">
+
+Register Student
+
+</button>
+
+
+
+<div id="studentList"></div>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function addStudent()
+{
+
+
+let name=document.getElementById("name").value;
+
+let roll=document.getElementById("roll").value;
+
+let branch=document.getElementById("branch").value;
+
+
+
+if(name=="" || roll=="" || branch=="")
+{
+
+alert("Fill all details");
+
+return;
+
+}
+
+
+
+
+let card=document.createElement("div");
+
+card.className="student";
+
+
+
+
+let data=document.createElement("p");
+
+
+data.innerHTML=
+
+"<b>Name:</b> "+name+
+"<br><b>Roll No:</b> "+roll+
+"<br><b>Branch:</b> "+branch;
+
+
+
+
+
+let btn=document.createElement("button");
+
+
+btn.innerHTML="Remove";
+
+
+btn.className="delete";
+
+
+
+btn.onclick=function()
+{
+
+card.remove();
+
+}
+
+
+
+
+card.appendChild(data);
+
+card.appendChild(btn);
+
+
+
+document.getElementById("studentList")
+.appendChild(card);
+
+
+
+
+document.getElementById("name").value="";
+
+document.getElementById("roll").value="";
+
+document.getElementById("branch").value="";
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

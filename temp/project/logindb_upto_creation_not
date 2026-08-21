@@ -1,0 +1,17 @@
+<?php 
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+include "db.php";
+if(isset($_POST["login"])){
+$username=$_POST["username"];
+$passwd=$_POST["passwd"];
+$sql="select * from users where username='$username' and pass='$passwd'";
+$result=mysqli_query($conn,$sql);
+if(mysqli_num_rows($result)>0){
+echo "login succesfully";
+}
+else{
+echo "invalid login";
+}
+}
+?>

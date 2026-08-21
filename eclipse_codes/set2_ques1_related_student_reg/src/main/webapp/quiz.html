@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Quiz Application</title>
+
+
+<style>
+
+
+body{
+
+    font-family:Arial;
+    background:#f2f2f2;
+
+}
+
+
+.container{
+
+    width:450px;
+    margin:auto;
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+
+}
+
+
+h2{
+
+    text-align:center;
+    color:blue;
+
+}
+
+
+.question{
+
+    background:#eeeeee;
+    padding:15px;
+    margin-top:15px;
+    border-radius:8px;
+
+}
+
+
+button{
+
+    width:100%;
+    padding:10px;
+    margin-top:20px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+
+#result{
+
+    margin-top:20px;
+    padding:15px;
+    background:#ddd;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Online Quiz</h2>
+
+
+
+<div class="question">
+
+
+<p>1. HTML stands for?</p>
+
+
+<input type="radio" name="q1" value="correct">
+Hyper Text Markup Language
+
+<br>
+
+
+<input type="radio" name="q1">
+High Text Machine Language
+
+
+<br>
+
+
+<input type="radio" name="q1">
+Hyper Transfer Method Language
+
+
+</div>
+
+
+
+
+
+<div class="question">
+
+
+<p>2. Which language is used for styling web pages?</p>
+
+
+<input type="radio" name="q2">
+Java
+
+
+<br>
+
+
+<input type="radio" name="q2" value="correct">
+CSS
+
+
+<br>
+
+
+<input type="radio" name="q2">
+Python
+
+
+
+</div>
+
+
+
+
+
+
+<div class="question">
+
+
+<p>3. JavaScript is used for?</p>
+
+
+<input type="radio" name="q3" value="correct">
+Web Page Interaction
+
+
+<br>
+
+
+<input type="radio" name="q3">
+Database only
+
+
+<br>
+
+
+<input type="radio" name="q3">
+Operating System
+
+
+</div>
+
+
+
+
+<button onclick="checkQuiz()">
+
+Submit Quiz
+
+</button>
+
+
+
+<div id="result"></div>
+
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+function checkQuiz()
+{
+
+
+let score=0;
+
+
+
+let q1=document.querySelector(
+'input[name="q1"]:checked'
+);
+
+
+let q2=document.querySelector(
+'input[name="q2"]:checked'
+);
+
+
+let q3=document.querySelector(
+'input[name="q3"]:checked'
+);
+
+
+
+
+
+if(q1 && q1.value=="correct")
+{
+
+score++;
+
+}
+
+
+
+if(q2 && q2.value=="correct")
+{
+
+score++;
+
+}
+
+
+
+if(q3 && q3.value=="correct")
+{
+
+score++;
+
+}
+
+
+
+
+
+
+document.getElementById("result").innerHTML=
+
+
+"<h3>Your Score : "+score+"/3</h3>";
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

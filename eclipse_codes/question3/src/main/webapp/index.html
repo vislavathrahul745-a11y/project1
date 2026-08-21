@@ -1,0 +1,56 @@
+<html>
+<head>
+    <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration</title>
+
+<style>
+body {
+    background-color: lavender;
+    text-align: center;
+}
+h1 {
+    text-decoration: underline;
+}
+.error {
+    color: red;
+}
+</style>
+
+<script>
+function validateForm() {
+    let name = document.forms["myForm"]["username"].value;
+
+    if (username == "") {
+        alert("First Name is required");
+        return false;
+    }
+    if(pass== ""){
+    	alert("password must be filled");
+    	return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+</head>
+<body>
+
+<h1>LOGIN FORM</h1>
+<form action="welcome" method="post">
+<form  name="myForm" onsubmit="return validateForm()">
+
+<label>FIRST NAME:</label>
+<input type="text" name="username" placeholder="ENTER FIRST NAME"><br><br>
+<label>PASSWORD:</label>
+<input type="password" name="pass" placeholder="ENTER THE PASSWORD"><br><br>
+<input type="submit" value="Submit" >
+<input type="reset" value="Clear">
+
+</form>
+</form></form>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Online Complaint Management</title>
+
+<script>
+
+function validate()
+{
+var name=document.getElementById("name").value;
+var email=document.getElementById("email").value;
+var type=document.getElementById("type").value;
+var desc=document.getElementById("desc").value;
+
+var pattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(name=="")
+{
+alert("Enter User Name");
+return false;
+}
+
+if(email=="")
+{
+alert("Enter Email");
+return false;
+}
+
+if(!pattern.test(email))
+{
+alert("Invalid Email");
+return false;
+}
+
+if(type=="")
+{
+alert("Select Complaint Type");
+return false;
+}
+
+if(desc=="")
+{
+alert("Enter Description");
+return false;
+}
+
+return true;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Online Complaint Management</h2>
+
+<form action="insert.php" method="post" onsubmit="return validate()">
+
+User Name:
+<input type="text" id="name" name="username"><br><br>
+
+Email:
+<input type="text" id="email" name="email"><br><br>
+
+Complaint Type:
+
+<select id="type" name="ctype">
+
+<option value="">Select</option>
+<option>Electricity</option>
+<option>Water</option>
+<option>Internet</option>
+<option>Others</option>
+
+</select>
+
+<br><br>
+
+Description:
+
+<textarea id="desc" name="description"></textarea>
+
+<br><br>
+
+<input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>

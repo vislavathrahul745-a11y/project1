@@ -1,0 +1,25 @@
+register.html
+        |
+        ↓
+register.php
+        |
+        ↓
+MySQL student table
+
+
+login.html
+        |
+        ↓
+login.php
+        |
+        ↓
+Session create
+        |
+        ↓
+home.php
+        |
+        ↓
+logout.php
+        |
+        ↓
+login page

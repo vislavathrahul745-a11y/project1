@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Student Management</title>
+
+
+<style>
+
+body
+{
+    font-family: Arial;
+    margin: 30px;
+}
+
+
+.container
+{
+    width: 500px;
+    margin:auto;
+}
+
+
+input
+{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+
+
+button
+{
+    padding:8px 15px;
+    cursor:pointer;
+}
+
+
+.student
+{
+    border:1px solid black;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+}
+
+
+.delete
+{
+    background:red;
+    color:white;
+    border:none;
+}
+
+
+#studentList
+{
+    margin-top:20px;
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Student Management System</h2>
+
+
+<input 
+type="text" 
+id="name"
+placeholder="Student Name">
+
+
+<input 
+type="text"
+id="id"
+placeholder="Student ID">
+
+
+<input 
+type="email"
+id="email"
+placeholder="Student Email">
+
+
+<button id="addBtn">
+Add Student
+</button>
+
+
+<br><br>
+
+
+<input 
+type="text"
+id="search"
+placeholder="Search Student">
+
+
+<div id="studentList">
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let addBtn =
+document.getElementById("addBtn");
+
+
+let studentList =
+document.getElementById("studentList");
+
+
+
+addBtn.addEventListener("click",function(){
+
+
+
+let name =
+document.getElementById("name").value;
+
+
+let id =
+document.getElementById("id").value;
+
+
+let email =
+document.getElementById("email").value;
+
+
+
+// validation
+
+if(name=="" || id=="" || email=="")
+{
+
+alert("All fields are required");
+
+return;
+
+}
+
+
+
+let emailPattern =
+ /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+
+if(!emailPattern.test(email))
+{
+
+alert("Enter valid email");
+
+return;
+
+}
+
+
+
+// create student div
+
+let div =
+document.createElement("div");
+
+
+div.className="student";
+
+
+
+let info =
+document.createElement("p");
+
+
+info.innerHTML =
+"Name: "+name+
+"<br>ID: "+id+
+"<br>Email: "+email;
+
+
+
+// delete button
+
+let deleteBtn =
+document.createElement("button");
+
+
+deleteBtn.innerHTML="Delete";
+
+
+deleteBtn.className="delete";
+
+
+
+// delete event
+
+deleteBtn.addEventListener("click",function(){
+
+
+div.remove();
+
+
+});
+
+
+
+// append elements
+
+div.appendChild(info);
+
+div.appendChild(deleteBtn);
+
+
+studentList.appendChild(div);
+
+
+
+// clear inputs
+
+document.getElementById("name").value="";
+
+document.getElementById("id").value="";
+
+document.getElementById("email").value="";
+
+
+});
+
+
+
+
+
+// Search Feature
+
+
+let search =
+document.getElementById("search");
+
+
+search.addEventListener("keyup",function(){
+
+
+
+let value =
+search.value.toLowerCase();
+
+
+
+let students =
+document.querySelectorAll(".student");
+
+
+
+students.forEach(function(student){
+
+
+
+let text =
+student.innerText.toLowerCase();
+
+
+
+if(text.includes(value))
+{
+
+student.style.display="block";
+
+}
+
+else
+{
+
+student.style.display="none";
+
+}
+
+
+
+});
+
+
+});
+
+
+
+</script>
+
+
+</body>
+
+</html>

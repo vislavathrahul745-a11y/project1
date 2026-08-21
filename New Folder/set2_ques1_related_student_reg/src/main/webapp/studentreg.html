@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Student Registration</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eee;
+}
+
+.container{
+
+width:400px;
+margin:auto;
+background:white;
+padding:20px;
+
+}
+
+
+input{
+
+width:90%;
+padding:10px;
+margin:5px;
+
+}
+
+
+.student{
+
+background:#ddd;
+padding:10px;
+margin:10px;
+
+}
+
+
+button{
+
+padding:8px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>Student Registration</h2>
+
+
+<input id="name" placeholder="Student Name">
+
+<input id="roll" placeholder="Roll Number">
+
+<input id="marks" placeholder="Marks">
+
+
+<button onclick="addStudent()">
+Register
+</button>
+
+
+<h3 id="count">
+Total Students:0
+</h3>
+
+
+<div id="studentList"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+let count=0;
+
+
+function addStudent(){
+
+
+let name=document.getElementById("name").value;
+
+let roll=document.getElementById("roll").value;
+
+let marks=document.getElementById("marks").value;
+
+
+
+if(name=="" || roll=="" || marks==""){
+
+alert("Fill all fields");
+
+return;
+
+}
+
+
+
+if(isNaN(marks)){
+
+alert("Marks must be number");
+
+return;
+
+}
+
+
+
+let card=document.createElement("div");
+
+card.className="student";
+
+
+
+card.innerHTML=
+
+`
+Name:${name}<br>
+Roll:${roll}<br>
+Marks:${marks}
+
+<button onclick="deleteStudent(this)">
+Delete
+</button>
+
+`;
+
+
+
+document
+.getElementById("studentList")
+.appendChild(card);
+
+
+
+count++;
+
+
+document.getElementById("count").innerHTML=
+"Total Students:"+count;
+
+
+}
+
+
+
+function deleteStudent(btn){
+
+
+btn.parentElement.remove();
+
+
+count--;
+
+
+document.getElementById("count").innerHTML=
+"Total Students:"+count;
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
